@@ -103,16 +103,16 @@ Cleaning, scoring, scheduling and email generation are deterministic code. They 
 
 ## Try it
 
-1. Download `drive-control-room_ai-campus-hiring.html` and open it in any browser. There is nothing to install.
+1. Download `Drive-Control-Room_AI-Campus-Hiring.html` and open it in any browser. There is nothing to install.
 2. Press **Run the drive** to use the built-in sample of 240 applications.
-3. Click **Load your CSV** and pick `campus-drive-applications_1024-students.csv` to run the full 1,024-student drive.
+3. Click **Load your CSV** and pick `sample_drive_csv_dataset.csv` to run the full 1,024-student drive.
 4. In **Schedule**, drag the clock past 10:00 AM, mark a no-show, then drop a panel and watch the plan repair itself.
 
 ---
 
 ## The dataset
 
-`campus-drive-applications_1024-students.csv` contains **1,024 synthetic students** across 1,082 rows. No real person is in it.
+`sample_drive_csv_dataset.csv` contains **1,024 synthetic students** across 1,082 rows. No real person is in it.
 
 | Property | Detail |
 |---|---|
@@ -132,8 +132,8 @@ Cleaning, scoring, scheduling and email generation are deterministic code. They 
 - **Claude.** Used as a coding partner during development, and as the in-app AI through the artifact runtime.
 
 ```
-├── drive-control-room_ai-campus-hiring.html     the app
-├── campus-drive-applications_1024-students.csv  synthetic dataset
+├── Drive-Control-Room_AI-Campus-Hiring.html  the app
+├── sample_drive_csv_dataset.csv               synthetic dataset
 └── README.md
 ```
 
