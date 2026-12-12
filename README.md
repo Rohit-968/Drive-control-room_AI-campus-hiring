@@ -1,6 +1,6 @@
 # Drive control room
 
-**A campus hiring drive runs as one pipeline. 1,082 messy applications go in. A clean shortlist, a full interview day, 963 personalised emails and a founder report come out, in under a second.**
+**A campus hiring drive runs as one pipeline. 1,082 messy applications go in. A ranked shortlist, a full interview day, 904 personalised emails and a founder report come out, in under a second.**
 
 ![Single HTML file](https://img.shields.io/badge/single_file-HTML_%2B_vanilla_JS-2357B5)
 ![No install](https://img.shields.io/badge/install-none-1E7A49)
@@ -24,7 +24,7 @@ flowchart LR
     G --> C
     E --> H[Drive-day control room]
     F --> H
-    H --> I[963 personalised emails]
+    H --> I[904 personalised emails]
     H --> J[Founder report]
 ```
 
@@ -34,14 +34,14 @@ Results on the included dataset:
 |---|---|
 | Rows in the file | **1,082** |
 | Duplicates merged | **58** → 1,024 unique candidates |
-| Fields fixed automatically | **4,341** |
+| Fields fixed automatically | **4,263** |
 | Took the online test | **972** (52 absent) |
 | Met eligibility criteria | **750** |
-| Shortlisted (auto cutoff: 73) | **50** |
-| Interviews booked | **42 of 42 slots**, 8 on standby |
-| Held for human review | **35** |
-| Emails drafted | **963**, plus a call list of 26 with no valid email |
-| Manual effort replaced | **about 103 hours** |
+| Shortlisted (score cutoff: 60) | **201** |
+| Interviews booked | **42 of 42 slots** across 6 panels, 159 on standby |
+| Held for human review | **96** |
+| Emails drafted | **904**, plus a call list of 24 with no valid email |
+| Manual effort replaced | **about 101 hours** |
 
 The effort figure uses stated assumptions: 1 minute per row cleaned, 3 per resume screened, 3 per interview booked and 2 per email.
 
@@ -53,14 +53,14 @@ The effort figure uses stated assumptions: 1 minute per row cleaned, 3 per resum
 Real application exports are messy, and this file is built to be messy in realistic ways.
 
 - **Column auto-detection.** Headers like `E-mail ID`, `Mobile No` or `CGPA/Percentage` are mapped to the right fields by fuzzy matching, so any reasonable CSV loads.
-- **Normalisation.** CGPA arrives as `8.2/10`, `82%` or `8.20 CGPA` and comes out on one scale. Campuses written as `IITB`, `MAHE Manipal` or `NIT Tiruchirappalli` resolve to 13 canonical names. Around 50 skill spellings (`golang`, `k8s`, `data structures`) map to standard terms. Phone numbers are reformatted as `+91 XXXXX XXXXX`.
+- **Normalisation.** CGPA arrives as `8.2/10`, `82%` or `8.20 CGPA` and comes out on one scale. Campus spellings such as `IITB` or `NIT Tiruchirappalli` are mapped to canonical names (408 fixed on the sample); spellings it does not recognise (161 rows) are kept as written and counted. Around 50 skill spellings (`golang`, `k8s`, `data structures`) map to standard terms. Phone numbers are reformatted as `+91 XXXXX XXXXX`.
 - **Deduplication.** Repeat applications are matched on email or phone and merged field by field. Nothing useful is thrown away.
 - **Before and after view.** The messiest rows are shown with the original value struck through under the cleaned one, so every change can be audited.
 
 ### 2. Screen
 - **Explainable score out of 100.** The score is a weighted mix of online test, skills match, CGPA, and projects plus internship. Each candidate's profile shows exactly how many points each part contributed.
 - **Live controls.** Any skill can be switched between must-have, nice-to-have and ignored. Weights and cutoffs re-rank all 1,024 candidates instantly.
-- **Capacity-aware cutoff.** Instead of a fixed score, the cutoff is set so the shortlist fills the interview slots plus a small standby buffer. A fixed cutoff shortlisted about 200 people for 42 slots; the automatic one gets 50.
+- **Adjustable cutoff.** The shortlist cutoff defaults to a score of 60. On the sample that shortlists 201 people for 42 slots: the top 42 are booked, the other 159 go to a standby queue, and the founder report flags the extra panel time that would take.
 - **Eligibility gates.** These match common placement-cell rules: test attendance, minimum CGPA and active backlogs.
 - **Review queue.** Candidates within 1.5 points of the cutoff, missing two or more must-haves, or with no CGPA are held for a human decision. They are never auto-rejected.
 - **Blind review.** Name and campus never count toward the score, and blind mode hides them from the screen as well.
@@ -141,6 +141,7 @@ Cleaning, scoring, scheduling and email generation are deterministic code. They 
 
 ## What I'd build next
 
+- **Capacity-aware cutoff.** Set the cutoff automatically so the shortlist fills the interview slots plus a small standby buffer, instead of a fixed score.
 - **n8n workflow.** A Google Form webhook triggers the pipeline, and its results land in Google Sheets and Gmail with no one opening the app.
 - **Interviewer feedback forms** that feed straight into the offer decision and the founder report.
 - **Cross-season analytics.** Which campuses and test-score bands actually convert into strong hires.
